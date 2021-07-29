@@ -3,7 +3,7 @@ Current status
 VM and System Setup
 
 * Access OpenStack at https://arbutus.cloud.computecanada.ca/
-* Created a minimal Ubuntu v20 instance following instructions at https://docs.computecanada.ca/wiki/Cloud_Quick_Start ( may want CentOS? ) 
+* Created a minimal Ubuntu v20 instance following instructions at https://docs.computecanada.ca/wiki/Cloud_Quick_Start ( smallest image ) 
 * The virtual machine can now be accessed through the public URL provided the SSH key pairs are added. 
 
 Setting up CVMFS and Coffea on VM
