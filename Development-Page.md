@@ -1,16 +1,17 @@
 Current status
 
 VM and System Setup
-# Access OpenStack at https://arbutus.cloud.computecanada.ca/
-# Created a minimal Ubuntu v20 instance following instructions at https://docs.computecanada.ca/wiki/Cloud_Quick_Start ( may want CentOS? ) 
-# The virtual machine can now be accessed through the public URL provided the SSH key pairs are added. 
+
+* Access OpenStack at https://arbutus.cloud.computecanada.ca/
+* Created a minimal Ubuntu v20 instance following instructions at https://docs.computecanada.ca/wiki/Cloud_Quick_Start ( may want CentOS? ) 
+* The virtual machine can now be accessed through the public URL provided the SSH key pairs are added. 
 
 Setting up CVMFS and Coffea on VM
-# Setting up CVMFS following Ryan suggestion: https://cvmfs.readthedocs.io/en/stable/cpt-quickstart.html
-# Setting CVMFS_HTTP_PROXY="http://cvmfs-cache.arbutus.cloud.computecanada.ca:3128;DIRECT"
-# Currently has access to soft.computecanada.ca and larsoft.openscience.ca
+* Setting up CVMFS following Ryan suggestion: https://cvmfs.readthedocs.io/en/stable/cpt-quickstart.html
+* Setting CVMFS_HTTP_PROXY="http://cvmfs-cache.arbutus.cloud.computecanada.ca:3128;DIRECT"
+* Currently has access to soft.computecanada.ca and larsoft.openscience.ca
 
 Setting up Coffea on virtual machine: 
-# I'm setting up the software environment using the CC stack, since all I need are ROOT and scipy/numpy/etc
-# I could download and compile coffea following https://coffeateam.github.io/coffea/installation.html
-# Before doing that, activate a virtual environment following: https://docs.computecanada.ca/wiki/Python#Creating_and_using_a_virtual_environment
+* I'm setting up the software environment using the CC stack, since all I need are ROOT and scipy/numpy/etc
+* I could download and compile coffea following https://coffeateam.github.io/coffea/installation.html
+* Before doing that, activate a virtual environment following: https://docs.computecanada.ca/wiki/Python#Creating_and_using_a_virtual_environment
