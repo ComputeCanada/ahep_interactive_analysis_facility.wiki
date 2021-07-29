@@ -17,6 +17,6 @@ Setting up CVMFS
 Setting up Coffea on virtual machine: 
 * I'm setting up the software environment using the CC stack, since all I need are ROOT and scipy/numpy/etc
 * Create a virtual environment 
-** Before doing that, activate a virtual environment following: https://docs.computecanada.ca/wiki/Python#Creating_and_using_a_virtual_environment
-** However this doesn't work, giving no disk space error.
+**  Before doing that, activate a virtual environment following: https://docs.computecanada.ca/wiki/Python#Creating_and_using_a_virtual_environment
+**  However this doesn't work, giving no disk space error.
 * Download and compile coffea following https://coffeateam.github.io/coffea/installation.html
