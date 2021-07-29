@@ -8,6 +8,9 @@ VM and System Setup
 
 Setting up CVMFS and Coffea on VM
 * Setting up CVMFS following Ryan suggestion: https://cvmfs.readthedocs.io/en/stable/cpt-quickstart.html
+* and https://docs.computecanada.ca/wiki/Accessing_CVMFS
+> wget https://package.computecanada.ca/yum/cc-cvmfs-public/prod/other/cvmfs-config-computecanada-latest.all.deb
+> sudo dpkg -i cvmfs-config-computecanada-latest.all.deb
 * Setting CVMFS_HTTP_PROXY="http://cvmfs-cache.arbutus.cloud.computecanada.ca:3128;DIRECT"
 * Currently has access to soft.computecanada.ca and larsoft.openscience.ca
 
