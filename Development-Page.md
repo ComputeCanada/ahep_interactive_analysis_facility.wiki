@@ -6,7 +6,7 @@ VM and System Setup
 * Created a minimal Ubuntu v20 instance following instructions at https://docs.computecanada.ca/wiki/Cloud_Quick_Start ( smallest image ) 
 * The virtual machine can now be accessed through the public URL provided the SSH key pairs are added. 
 
-Setting up CVMFS and Coffea on VM
+Setting up CVMFS
 * Setting up CVMFS following Ryan suggestion: https://cvmfs.readthedocs.io/en/stable/cpt-quickstart.html
 * and https://docs.computecanada.ca/wiki/Accessing_CVMFS
 > wget https://package.computecanada.ca/yum/cc-cvmfs-public/prod/other/cvmfs-config-computecanada-latest.all.deb <br>
@@ -16,5 +16,7 @@ Setting up CVMFS and Coffea on VM
 
 Setting up Coffea on virtual machine: 
 * I'm setting up the software environment using the CC stack, since all I need are ROOT and scipy/numpy/etc
-* I could download and compile coffea following https://coffeateam.github.io/coffea/installation.html
-* Before doing that, activate a virtual environment following: https://docs.computecanada.ca/wiki/Python#Creating_and_using_a_virtual_environment
+* Create a virtual environment 
+** Before doing that, activate a virtual environment following: https://docs.computecanada.ca/wiki/Python#Creating_and_using_a_virtual_environment
+** However this doesn't work, giving no disk space error.
+* Download and compile coffea following https://coffeateam.github.io/coffea/installation.html
