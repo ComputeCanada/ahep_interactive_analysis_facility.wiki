@@ -20,3 +20,10 @@ Setting up Coffea on virtual machine:
 **  Before doing that, activate a virtual environment following: https://docs.computecanada.ca/wiki/Python#Creating_and_using_a_virtual_environment
 **  However this doesn't work, giving no disk space error.
 * Download and compile coffea following https://coffeateam.github.io/coffea/installation.html
+
+Creating Nanoevent for proto_dune files
+* NanoEvent schema created with capability to zip objects
+* Codes at https://github.com/tejinc/coffea/tree/dune_dev
+* Still need to refine the naming convention, but this is a version that works. 
+
+
