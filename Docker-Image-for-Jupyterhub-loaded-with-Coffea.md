@@ -1,0 +1,44 @@
+# Creating and Obtaining Jupyter Hub with Coffea using Docker
+
+Using a container preloaded with the necessary software to perform data analysis is a desirable option to scale. 
+
+Docker is the most well-known containerization technology available and that's where we start with. 
+
+Images that contain all the required software can be built from a Dockerfile, but that takes a learning curve. Instead, we can pull a pre-made image that contains the base software stack and update the container as we run it. The updated container can be committed into an image that can be shared on Docker hub. 
+
+This page describes the steps we took to build an image with Jupyter Hub and the modified Coffea we will need for DUNE physics analysis. 
+
+First install docker according to [Intall Docker](https://docs.docker.com/engine/install/ubuntu/)
+
+Since Coffea is based on python3, we first pull an image with anaconda3:
+
+`docker pull continuumio/anaconda3`
+
+and run the docker container in an interactive bash session
+
+`docker run -i -t continuumio/anaconda3 /bin/bash`
+
+Once opened, we will see a command prompt, the ID after @ maybe different: 
+
+`root@8e455a0d8dd2:/#`
+
+We can see that anaconda is installed at `/opt/conda/`. We do the following to install the modified coffea:
+
+```
+cd /opt/
+git clone https://github.com/tejinc/coffea.git
+cd coffea
+pip install --editable .[dev]
+git checkout dune_dev
+```
+
+Now we have coffea, we exit the container and note its name (for example, `container_name`). The container can be made into an image by
+
+`docker commit container_name repository:tag` where I have set the `repository:tag` as `tejinc/dune_iaf:latest`. I was then able to push this image to docker hub under the same name as `tejinc/dune_iaf:latest`
+
+To use this image, simply run
+
+`docker pull tejinc/dune_iaf:latest` and we can spin up a Jupyter hub server at `localhost:8888` with the following command:
+
+`docker run -it -p 8888:8888 tejinc/dune_iaf /bin/bash -c "mkdir /opt/notebooks && /opt/conda/bin/jupyter lab --ip='*' --port=8888 --no-browser --allow-root"`
+
