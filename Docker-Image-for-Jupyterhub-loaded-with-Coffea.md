@@ -1,4 +1,4 @@
-# Creating and Obtaining Jupyter Hub with Coffea using Docker
+# Creating and Obtaining Docker Image for Jupyterhub loaded with Coffea
 
 Using a container preloaded with the necessary software to perform data analysis is a desirable option to scale. 
 Docker is the most well-known containerization technology available and that's where we start with. 
