@@ -1,10 +1,9 @@
 # Creating and Obtaining Jupyter Hub with Coffea using Docker
 
 Using a container preloaded with the necessary software to perform data analysis is a desirable option to scale. 
-
 Docker is the most well-known containerization technology available and that's where we start with. 
 
-Images that contain all the required software can be built from a Dockerfile, but that takes a learning curve. Instead, we can pull a pre-made image that contains the base software stack and update the container as we run it. The updated container can be committed into an image that can be shared on Docker hub. 
+Images that contain all the required software can be built from a Dockerfile, but that takes a learning curve. Instead, we can pull a pre-made image that contains the base software stack and update the container as we run it. The updated container can be committed into an image sharable on Docker Hub. 
 
 This page describes the steps we took to build an image with Jupyter Hub and the modified Coffea we will need for DUNE physics analysis. 
 
@@ -42,3 +41,4 @@ To use this image, simply run
 
 `docker run -it -p 8888:8888 tejinc/dune_iaf /bin/bash -c "mkdir /opt/notebooks && /opt/conda/bin/jupyter lab --ip='*' --port=8888 --no-browser --allow-root"`
 
+For the next step, I will attempt to mount various persistent storage volumes. 
