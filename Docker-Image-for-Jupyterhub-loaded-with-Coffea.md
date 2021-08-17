@@ -18,7 +18,7 @@ and run the docker container in an interactive bash session
 
 `docker run -i -t continuumio/anaconda3 /bin/bash`
 
-Once opened, we will see a command prompt, the ID after @ maybe different: 
+Once opened, we will see a command prompt (note the ID after @ maybe different): 
 
 `root@8e455a0d8dd2:/#`
 
@@ -32,7 +32,7 @@ pip install --editable .[dev]
 git checkout dune_dev
 ```
 
-Now we have coffea, we exit the container and note its name (for example, `container_name`). The container can be made into an image by
+Now we have coffea and the PDUNESchema used for protoDUNE analyzer files, we exit the container and note its name (for example, `container_name`). The container can be made into an image by
 
 `docker commit container_name repository:tag` where I have set the `repository:tag` as `tejinc/dune_iaf:latest`. I was then able to push this image to docker hub under the same name as `tejinc/dune_iaf:latest`
 
