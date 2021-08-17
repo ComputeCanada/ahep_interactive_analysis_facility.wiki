@@ -32,9 +32,9 @@ pip install --editable .[dev]
 git checkout dune_dev
 ```
 
-Now we have coffea and the PDUNESchema used for protoDUNE analyzer files, we exit the container and note its name (for example, `container_name`). The container can be made into an image by
+Now we have the coffea software, the PDUNESchema used for protoDUNE analyzer files, and all its dependencies,  we can exit the container and note its name (for example, `container_name`, find out with `docker ps -a`). The container can be made into an image by
 
-`docker commit container_name repository:tag` where I have set the `repository:tag` as `tejinc/dune_iaf:latest`. I was then able to push this image to docker hub under the same name as `tejinc/dune_iaf:latest`
+`docker commit container_name repository:tag` where I have set it to be `tejinc/dune_iaf:latest`. I was then able to push this image to docker hub under the same name as `tejinc/dune_iaf:latest`
 
 To use this image, simply run
 
