@@ -11,46 +11,27 @@ The final image can be downloaded at
 ```
 docker pull tejinc/dune_iaf:jupyterhub-dev
 ```
+
+The following section refers to the [Dockerfile](https://github.com/ComputeCanada/ahep_interactive_analysis_facility/blob/main/docker-jupyterhub/Dockerfile)
+
 ## The SL7 base image
-Using a container preloaded with the necessary software to perform data analysis is a desirable option to scale. 
-Docker is the most well-known containerization technology available and that's where we start with. 
 
-Images that contain all the required software can be built from a Dockerfile, but that takes a learning curve. Instead, we can pull a pre-made image that contains the base software stack and update the container as we run it. The updated container can be committed into an image sharable on Docker Hub. 
+The first stage of docker image build is to create an SL7 image with all the necessary software. This stage (builder) begins at `FROM fermilab/fnal-wn-sl7:latest AS builder` and ends before `FROM builder AS builder1`
 
-This page describes the steps we took to build an image with Jupyter Hub and the modified Coffea we will need for DUNE physics analysis. 
+All the [ROOT dependencies](https://root.cern/install/dependencies/) are installed via `yum`. Miniconda3 with [python3.8](https://repo.anaconda.com/miniconda/Miniconda3-py38_4.10.3-Linux-x86_64.sh) is downloaded and installed. To set Miniconda3 as the default python distro, I adapted the image instructions from the Miniconda official docker repo [here](https://hub.docker.com/layers/continuumio/miniconda3/4.10.3-alpine/images/sha256-e007b47bbf7de9db9adec13588593d02cdaf0c32ee257f7a2f88737bf8b9945d?context=explore). 
 
-First install docker according to [Intall Docker](https://docs.docker.com/engine/install/ubuntu/)
+Next, I set the default environment variables using the `ENV` command. 
 
-Since Coffea is based on python3, we first pull an image with anaconda3:
+This concludes the creation of the SL7 base image. 
 
-`docker pull continuumio/anaconda3`
+## The SL7 ROOT build image
 
-and run the docker container in an interactive bash session
+Building ROOT inside the docker image is both time and space-consuming. I elect to build ROOT and MAT in a separate image, and copy the final products over for the final image. You can follow the instructions in the Dockerfile from `FROM builder AS builder1` to just before `FROM builder AS final`. 
 
-`docker run -i -t continuumio/anaconda3 /bin/bash`
+## The SL7 Jupyterhub-dev image
 
-Once opened, we will see a command prompt (note the ID after @ maybe different): 
+The base image is the `SL7 base image (builder)` I created in the first step. I copy ROOT and MAT install folders from the `SL7 ROOT image` and set the necessary `ENV` variables. 
 
-`root@8e455a0d8dd2:/#`
+Finally, I copied a dummy Jupyterhub configuration file into the image. This is the final image I created and tested on my local computer. 
 
-We can see that anaconda is installed at `/opt/conda/`. We do the following to install the modified coffea:
-
-```
-cd /opt/
-git clone https://github.com/tejinc/coffea.git
-cd coffea
-pip install --editable .[dev]
-git checkout dune_dev
-```
-
-Now we have the coffea software, the PDUNESchema used for protoDUNE analyzer files, and all its dependencies,  we can exit the container and note its name (for example, `container_name`, find out with `docker ps -a`). The container can be made into an image by
-
-`docker commit container_name repository:tag` where I have set it to be `tejinc/dune_iaf:latest`. I was then able to push this image to docker hub under the same name as `tejinc/dune_iaf:latest`
-
-To use this image, simply run
-
-`docker pull tejinc/dune_iaf:latest` and we can spin up a Jupyter hub server at `localhost:8888` with the following command:
-
-`docker run -it -p 8888:8888 tejinc/dune_iaf /bin/bash -c "mkdir /opt/notebooks && /opt/conda/bin/jupyter lab --ip='*' --port=8888 --no-browser --allow-root"`
-
-For the next step, I will attempt to mount various persistent storage volumes. 
+There are some caveats about setting the Jupyterhub environment that may cause ROOT to fail to load on spawning a server. The cause and solution will be discussed on the next page.
