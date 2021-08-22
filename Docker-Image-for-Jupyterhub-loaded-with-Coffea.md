@@ -1,5 +1,17 @@
-# Creating and Obtaining Docker Image for Jupyterhub loaded with Coffea
+# Creating and Obtaining Docker Image for Jupyterhub loaded with ROOT, MAT and Coffea
 
+Docker containers provide isolated environments for both development and deployment. This wiki page will go through the procedure to produce a docker image containing the following packages based on the Scientific Linux 7 used at Fermilab.
+* Miniconda3 -- providing python3.8
+* Coffea
+* ROOT 6.24.02
+* MAT -- MINERvA's analysis framework
+* Jupyterhub with dummy authenticator
+
+The final image can be downloaded at
+```
+docker pull tejinc/dune_iaf:jupyterhub-dev
+```
+## The SL7 base image
 Using a container preloaded with the necessary software to perform data analysis is a desirable option to scale. 
 Docker is the most well-known containerization technology available and that's where we start with. 
 
