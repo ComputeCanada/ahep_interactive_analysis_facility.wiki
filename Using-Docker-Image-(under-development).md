@@ -3,7 +3,7 @@ To create a container from an image (i.e `tejinc/dune_iaf:jupyterhub-dev`) with 
 ```
 docker run -it --rm --name jupyter-server tejinc/dune_iaf:jupyterhub-dev /bin/bash 
 ```
-This tells `docker` that the container is interactive (`-i`), connect to stdin/stdout through pseudo-TTY (`-t`), delete container upon exit (`--rm`, leave this out if you want the container to be persistent), give the container a specific name (`--name`, without it a random name will be set), then specify the image name and the command to run with the image (`/bin/bash`)
+This tells `docker` that the container is interactive (`-i`) and connect to stdin/stdout through pseudo-TTY (`-t`). `--rm` tells docker to delete container upon exit, leave this option out if you want the container to be persistent. `--name NAME` gives the container a specific name, docker will assign a random name if no one is specified. The options are followed by the image name and the command to run with the image (`/bin/bash`)
 
 This command will create a container out of `tejinc/dune_iaf:jupyterhub-dev`, in a SL7 bash environment with ROOT, MAT and miniconda3. One could install new software like on their own computer. 
 
