@@ -5,7 +5,7 @@ docker run -it --rm --name jupyter-server tejinc/dune_iaf:jupyterhub-dev /bin/ba
 ```
 This tells `docker` that the container is interactive (`-i`) and connect to stdin/stdout through pseudo-TTY (`-t`). `--rm` tells docker to delete container upon exit, leave this option out if you want the container to be persistent. `--name NAME` gives the container a specific name, docker will assign a random name if no one is specified. The options are followed by the image name and the command to run with the image (`/bin/bash`)
 
-This command will create a container out of `tejinc/dune_iaf:jupyterhub-dev`, in a SL7 bash environment with ROOT, MAT and miniconda3. One could install new software like on their own computer. 
+This command will create a container out of `tejinc/dune_iaf:jupyterhub-dev`, in a SL7 bash environment with ROOT, MAT, miniconda3, and coffea. One could install new software the same way on their own computer (using `yum` of course). 
 
 We could also mount `cvmfs` if the local machine has access to it. Just add the following option `--volume /cvmfs/:/cvmfs/:shared` in the docker run command.
 ```
