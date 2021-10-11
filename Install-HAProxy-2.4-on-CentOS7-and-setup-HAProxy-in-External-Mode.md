@@ -72,3 +72,21 @@ Create /etc/haproxy/haproxy.cfg
 
 ## Install BIRD Daemon
 https://skyenet.tech/bird/
+
+# Set up HAProxy in External Mode
+
+In general, the instruction is at https://www.haproxy.com/documentation/kubernetes/latest/installation/community/external-mode/.
+
+However, since we've already install calico using Kubespray, we don't need to follow every step. The steps to use are
+
+### Install Kubernetes
+6. Copy admin.conf to the server, remember to change server address to the actual master node address
+11. Create a file named **calico-bgp.yaml**, remember the asNumber
+12. Just follow instruction
+13. Just follow instruction
+
+### Install Haproxy Ingress Controller
+
+
+
+
