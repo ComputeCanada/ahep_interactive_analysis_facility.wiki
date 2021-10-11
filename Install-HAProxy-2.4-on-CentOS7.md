@@ -13,7 +13,7 @@ The 1st step defines the branch you are going to install, If you want latest of 
     tar xzvf ${LATEST_HAPROXY}.tar.gz
     yum install gcc-c++ openssl-devel pcre-static pcre-devel systemd-devel -y
     cd /usr/src/${LATEST_HAPROXY}
-    make TARGET=linux-glibc USE_PCRE=1 USE_OPENSSL=1 USE_ZLIB=1 USE_CRYPT_H=1 USE_LIBCRYPT=1 USE_SYSTEMD=1 EXTRA_OBJS="contrib/prometheus-exporter/service-prometheus.o"
+    make TARGET=linux-glibc USE_PCRE=1 USE_OPENSSL=1 USE_ZLIB=1 USE_CRYPT_H=1 USE_LIBCRYPT=1 USE_SYSTEMD=1  USE_PROMEX=1    
     mkdir /etc/haproxy
     make install
 
