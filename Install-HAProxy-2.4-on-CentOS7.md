@@ -68,3 +68,7 @@ Create /etc/haproxy/haproxy.cfg
 ## Restart HAProxy and verify bash
     systemctl start haproxy
     systemctl status haproxy
+
+
+## Install BIRD Daemon
+https://skyenet.tech/bird/
