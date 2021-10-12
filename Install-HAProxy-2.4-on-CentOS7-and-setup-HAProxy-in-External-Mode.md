@@ -43,6 +43,7 @@ The 1st step defines the branch you are going to install, If you want latest of 
     EOL
 
 Create /etc/haproxy/haproxy.cfg
+
     cat > /etc/haproxy/haproxy.cfg << 'EOL'
 
     global
