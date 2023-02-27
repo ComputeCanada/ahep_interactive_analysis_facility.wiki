@@ -1,4 +1,4 @@
-## 1) Connection refused after restarting
+## 1) Connection refused after restarting the master node.
 
 Sometimes after you reboot the master node, connecting to the cluster using `kubectl` returns a connection refused error: 
 ```
