@@ -8,5 +8,6 @@ the connection to the server <host>:6443 was refused - did you specify the right
 This does not happen if the k8 cluster is built with `docker`, but became an issue if `containerd` is used as the underlying container technology. 
 
 The reason is because kubespray did not configure the default containerd config. As the superuser, do 
-```containerd config default>  /etc/containerd/config.toml
+```
+containerd config default>  /etc/containerd/config.toml
 ```
