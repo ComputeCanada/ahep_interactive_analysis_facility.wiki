@@ -7,3 +7,6 @@ Alternatively, follow https://docs.nvidia.com/datacenter/tesla/tesla-installatio
 
 ## Configure containerd to use Nvidia runtime
 Follow instruction https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#id6
+
+### Testing installation
+If you installed the Nvidida driver from Arbutus, https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#step-3-testing-the-installation will fail because the driver versions are mismatched. Try an image with cuda:11.4.0 will succeed. 
