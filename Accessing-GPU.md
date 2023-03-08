@@ -13,7 +13,7 @@ If you installed the Nvidida driver from Arbutus, https://docs.nvidia.com/datace
 
 ```
 ctr image pull docker.io/nvidia/cuda:11.4.0-base-ubi8
-tr run --rm -t --runc-binary=/usr/bin/nvidia-container-runtime --env NVIDIA_VISIBLE_DEVICES=all docker.io/nvidia/cuda:11.4.0-base-ubi8  cuda-11.4.0-base-ubi8 nvidia-smi
+ctr run --rm -t --runc-binary=/usr/bin/nvidia-container-runtime --env NVIDIA_VISIBLE_DEVICES=all docker.io/nvidia/cuda:11.4.0-base-ubi8  cuda-11.4.0-base-ubi8 nvidia-smi
 
 Tue Mar  7 20:15:49 2023       
 +-----------------------------------------------------------------------------+
